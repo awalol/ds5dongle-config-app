@@ -1,0 +1,4 @@
+// Auto-generated from i18n/*.json — edit those files, not this one.
+#pragma once
+static const char* k_en_US = R"JSONEOF(@I18N_EN_US@)JSONEOF";
+static const char* k_zh_CN = R"JSONEOF(@I18N_ZH_CN@)JSONEOF";

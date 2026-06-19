@@ -1,0 +1,99 @@
+{
+  "app": {
+    "title": "DS5Dongle Configuration Manager",
+    "ready": "Ready"
+  },
+  "menu": {
+    "file": "File",
+    "device": "Device",
+    "language": "Language",
+    "help": "Help",
+    "import_config": "Import Config...",
+    "export_config": "Export Config...",
+    "exit": "Exit",
+    "connect": "Connect Device",
+    "disconnect": "Disconnect Device",
+    "refresh": "Refresh Device List",
+    "bootsel": "Reboot to BOOTSEL Mode",
+    "documentation": "Documentation",
+    "check_update": "Check for Updates...",
+    "about": "About..."
+  },
+  "status": {
+    "title": "Status Information",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "firmware": "Firmware",
+    "rssi": "Signal Strength (RSSI)",
+    "microphone": "Microphone",
+    "speaker": "Speaker",
+    "active": "Active",
+    "inactive": "Inactive",
+    "refresh_status": "Refresh Status"
+  },
+  "config": {
+    "title": "Configuration Settings",
+    "audio_group": "Audio",
+    "speaker_volume": "Speaker Volume",
+    "headset_volume": "Headset Volume",
+    "speaker_gain": "Speaker Gain",
+    "audio_buffer": "Audio Buffer",
+    "haptics_group": "Haptics",
+    "haptics_gain": "Haptics Gain",
+    "controller_group": "Controller",
+    "polling_rate": "Polling Rate",
+    "controller_mode": "Controller Mode",
+    "features_group": "Features",
+    "disable_led": "Disable LED",
+    "enable_usb_sn": "USB Serial Number",
+    "ps_shortcut": "PS Shortcut",
+    "disable_mic": "Disable Microphone",
+    "disable_speaker": "Disable Speaker",
+    "enable_wake": "USB Wake",
+    "power_group": "Power Management",
+    "inactive_time": "Auto Disconnect",
+    "minutes": "minutes",
+    "read_config": "Read Config",
+    "save_config": "Save to Device",
+    "reset_defaults": "Reset Defaults"
+  },
+  "tooltip": {
+    "speaker_volume": "Controller built-in speaker volume (0-127)",
+    "headset_volume": "Headset jack output volume (0-127)",
+    "speaker_gain": "Audio pre-gain, boosts quiet sounds (0-7, default 2)",
+    "audio_buffer": "Audio buffer size, larger values increase latency but improve stability (16-128)",
+    "haptics_gain": "Haptic feedback intensity multiplier (1.0-2.0, default 1.0)",
+    "polling_rate": "USB polling frequency\n250Hz: Low CPU usage\n500Hz: Balanced (recommended)\nReal-time: Lowest latency but high CPU",
+    "controller_mode": "Controller type\nDS5: Standard DualSense\nDSE: DualSense Edge\nAuto: Auto-detect (recommended)",
+    "disable_led": "Turn off Pico onboard LED indicator",
+    "enable_usb_sn": "Enable USB serial number for multiple device identification",
+    "ps_shortcut": "Map PS button to Windows Xbox Game Bar shortcut",
+    "disable_mic": "Disable controller microphone input",
+    "disable_speaker": "Disable controller speaker/headset output",
+    "enable_wake": "Wake sleeping host when PS button pressed (USB Remote Wakeup)",
+    "inactive_time": "Auto-disconnect Bluetooth after inactivity (minutes)\nSet to 0 to disable"
+  },
+  "dialog": {
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information",
+    "device_not_found": "Device not found",
+    "connection_timeout": "Device communication timeout, please check connection",
+    "save_success": "Configuration saved successfully to device",
+    "save_failed": "Failed to save to flash, configuration updated in memory only",
+    "validation_failed": "Configuration validation failed",
+    "invalid_fields": "The following fields contain invalid values:",
+    "language_changed": "Language changed. Some UI elements will take effect after restarting the application.",
+    "language_load_failed": "Failed to load language file"
+  },
+  "polling_rate_options": {
+    "250hz": "250Hz",
+    "500hz": "500Hz",
+    "realtime": "Real-time"
+  },
+  "controller_mode_options": {
+    "ds5": "DS5",
+    "dse": "DSE",
+    "auto": "Auto"
+  }
+}

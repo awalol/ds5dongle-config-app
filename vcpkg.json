@@ -1,0 +1,8 @@
+{
+  "name": "ds5dongle-config",
+  "dependencies": [
+    "wxwidgets",
+    "hidapi",
+    "nlohmann-json"
+  ]
+}

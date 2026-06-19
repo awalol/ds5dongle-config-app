@@ -1,0 +1,99 @@
+{
+  "app": {
+    "title": "DS5Dongle 配置管理器",
+    "ready": "就绪"
+  },
+  "menu": {
+    "file": "文件",
+    "device": "设备",
+    "language": "语言",
+    "help": "帮助",
+    "import_config": "导入配置...",
+    "export_config": "导出配置...",
+    "exit": "退出",
+    "connect": "连接设备",
+    "disconnect": "断开设备",
+    "refresh": "刷新设备列表",
+    "bootsel": "重启到 BOOTSEL 模式",
+    "documentation": "查看文档",
+    "check_update": "检查更新...",
+    "about": "关于..."
+  },
+  "status": {
+    "title": "状态信息",
+    "connected": "已连接",
+    "disconnected": "未连接",
+    "firmware": "固件",
+    "rssi": "信号强度 (RSSI)",
+    "microphone": "麦克风",
+    "speaker": "扬声器",
+    "active": "活动",
+    "inactive": "未使用",
+    "refresh_status": "刷新状态"
+  },
+  "config": {
+    "title": "配置设置",
+    "audio_group": "音频",
+    "speaker_volume": "扬声器音量",
+    "headset_volume": "耳机音量",
+    "speaker_gain": "扬声器增益",
+    "audio_buffer": "音频缓冲区",
+    "haptics_group": "触觉反馈",
+    "haptics_gain": "触觉增益",
+    "controller_group": "控制器",
+    "polling_rate": "轮询率",
+    "controller_mode": "控制器模式",
+    "features_group": "功能开关",
+    "disable_led": "禁用LED",
+    "enable_usb_sn": "USB序列号",
+    "ps_shortcut": "PS快捷键",
+    "disable_mic": "禁用麦克风",
+    "disable_speaker": "禁用扬声器",
+    "enable_wake": "USB唤醒",
+    "power_group": "电源管理",
+    "inactive_time": "自动断开",
+    "minutes": "分钟",
+    "read_config": "读取配置",
+    "save_config": "保存到设备",
+    "reset_defaults": "恢复默认"
+  },
+  "tooltip": {
+    "speaker_volume": "控制器内置扬声器的音量大小（0-127）",
+    "headset_volume": "耳机插孔输出音量（0-127）",
+    "speaker_gain": "音频前置增益，提高较小音量时的输出（0-7，默认2）",
+    "audio_buffer": "音频缓冲区大小，较大值增加延迟但更稳定（16-128）",
+    "haptics_gain": "触觉反馈强度倍率（1.0-2.0，默认1.0）",
+    "polling_rate": "USB 轮询频率\n250Hz: 低CPU占用\n500Hz: 平衡（推荐）\n实时: 最低延迟但CPU占用高",
+    "controller_mode": "控制器类型\nDS5: 标准 DualSense\nDSE: DualSense Edge\n自动: 自动检测（推荐）",
+    "disable_led": "关闭 Pico 板载 LED 指示灯",
+    "enable_usb_sn": "启用 USB 序列号，用于区分多个设备",
+    "ps_shortcut": "将 PS 按钮映射为 Windows Xbox Game Bar 快捷键",
+    "disable_mic": "禁用控制器麦克风输入",
+    "disable_speaker": "禁用控制器扬声器/耳机输出",
+    "enable_wake": "按下 PS 按钮时唤醒休眠的主机（USB Remote Wakeup）",
+    "inactive_time": "无活动时自动断开蓝牙连接的时间（分钟）\n设置为 0 禁用自动断开"
+  },
+  "dialog": {
+    "error": "错误",
+    "warning": "警告",
+    "info": "信息",
+    "device_not_found": "未找到设备",
+    "connection_timeout": "设备通信超时，请检查连接",
+    "save_success": "配置已成功保存到设备",
+    "save_failed": "保存到闪存失败，配置仅在内存中更新",
+    "validation_failed": "配置验证失败",
+    "invalid_fields": "以下字段包含无效值：",
+    "language_changed": "语言已更改，部分界面将在重启应用后生效",
+    "language_load_failed": "加载语言文件失败"
+  },
+  "polling_rate_options": {
+    "250hz": "250Hz",
+    "500hz": "500Hz",
+    "realtime": "实时"
+  },
+  "controller_mode_options": {
+    "ds5": "DS5",
+    "dse": "DSE",
+    "auto": "自动"
+  }
+}
