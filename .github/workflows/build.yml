@@ -41,12 +41,9 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install wxwidgets hidapi nlohmann-json
 
-      - name: Install deps (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          vcpkg install wxwidgets hidapi nlohmann-json --triplet x64-windows
-        env:
-          VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/vcpkg-cache
+      # On Windows, vcpkg runs in manifest mode (vcpkg.json present), so
+      # dependencies are installed automatically during the Configure step
+      # via the CMake toolchain. No separate install step is needed.
 
       - name: Configure (Linux/macOS)
         if: runner.os != 'Windows'
