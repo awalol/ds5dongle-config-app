@@ -4,6 +4,14 @@ project(DS5DongleConfig VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# MSVC + 静态 triplet:让 CRT 也静态链接(/MT),生成完全独立的 exe。
+# 依赖 CMP0091(CMake 3.15+,因 cmake_minimum_required(3.16) 默认已为 NEW)。
+# 仅当 triplet 含 static 且非 -md(static-md 仍用动态 CRT)时启用,
+# 这样用动态 triplet(x64-windows)构建时不会与其 /MD 冲突。
+if(MSVC AND VCPKG_TARGET_TRIPLET MATCHES "static" AND NOT VCPKG_TARGET_TRIPLET MATCHES "md")
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 # 查找依赖
 find_package(wxWidgets 3.2 REQUIRED COMPONENTS core base)
 find_package(nlohmann_json 3.11.0 REQUIRED)
