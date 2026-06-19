@@ -58,7 +58,9 @@ set(HEADERS
 )
 
 # 可执行文件
-add_executable(ds5dongle-config ${SOURCES} ${HEADERS})
+# WIN32:Windows 下作为 GUI 子系统应用(wxWidgets 提供 WinMain,而非 main)
+# MACOSX_BUNDLE:macOS 下打包为 .app(详细属性见下方 set_target_properties)
+add_executable(ds5dongle-config WIN32 MACOSX_BUNDLE ${SOURCES} ${HEADERS})
 
 target_include_directories(ds5dongle-config PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
