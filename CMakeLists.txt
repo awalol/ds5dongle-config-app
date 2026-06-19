@@ -6,9 +6,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # 查找依赖
 find_package(wxWidgets 3.2 REQUIRED COMPONENTS core base)
-find_package(PkgConfig REQUIRED)
-pkg_search_module(HIDAPI REQUIRED hidapi hidapi-hidraw hidapi-libusb)
 find_package(nlohmann_json 3.11.0 REQUIRED)
+
+# hidapi:Windows(vcpkg)走 CMake config,其他平台用 pkg-config
+if(WIN32)
+    find_package(hidapi CONFIG REQUIRED)
+    set(HIDAPI_LINK_LIBS hidapi::hidapi)
+else()
+    find_package(PkgConfig REQUIRED)
+    pkg_search_module(HIDAPI REQUIRED hidapi hidapi-hidraw hidapi-libusb)
+    set(HIDAPI_LINK_LIBS ${HIDAPI_LIBRARIES})
+endif()
 
 include(${wxWidgets_USE_FILE})
 
@@ -61,7 +69,7 @@ target_include_directories(ds5dongle-config PRIVATE
 
 target_link_libraries(ds5dongle-config
     ${wxWidgets_LIBRARIES}
-    ${HIDAPI_LIBRARIES}
+    ${HIDAPI_LINK_LIBS}
     nlohmann_json::nlohmann_json
 )
 
