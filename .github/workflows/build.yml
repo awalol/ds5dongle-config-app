@@ -41,12 +41,12 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install wxwidgets hidapi nlohmann-json
 
-      - name: Setup vcpkg (Windows)
+      - name: Install deps (Windows)
         if: runner.os == 'Windows'
-        uses: lukka/run-vcpkg@v11
-        with:
-          vcpkgGitCommitId: 'a34c873a9717a888f58dc05268dea15592c2f822'
-          cache-on-failure: true
+        run: |
+          vcpkg install wxwidgets hidapi nlohmann-json --triplet x64-windows
+        env:
+          VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/vcpkg-cache
 
       - name: Configure (Linux/macOS)
         if: runner.os != 'Windows'
@@ -56,7 +56,7 @@ jobs:
         if: runner.os == 'Windows'
         run: >
           cmake -B build
-          -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+          -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
           -DVCPKG_TARGET_TRIPLET=x64-windows
           -DCMAKE_BUILD_TYPE=Release
 

@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # 查找依赖
 find_package(wxWidgets 3.2 REQUIRED COMPONENTS core base)
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(HIDAPI REQUIRED hidapi)
+pkg_search_module(HIDAPI REQUIRED hidapi hidapi-hidraw hidapi-libusb)
 find_package(nlohmann_json 3.11.0 REQUIRED)
 
 include(${wxWidgets_USE_FILE})
